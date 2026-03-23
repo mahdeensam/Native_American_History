@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Native American History — Story Flowchart</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f4f0;
+      color: #1a1a1a;
+      padding: 32px 16px 64px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 40px;
+    }
+
+    .flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .card {
+      width: 100%;
+      border-radius: 12px;
+      padding: 20px 24px;
+      border: 0.5px solid;
+      transition: opacity .15s, transform .15s;
+    }
+
+    .card:hover { opacity: 0.93; transform: translateY(-1px); }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .card-date {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+      border: 1px solid;
+    }
+
+    .card-tribe {
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .card-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .card-points li {
+      font-size: 13px;
+      line-height: 1.6;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .card-points li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Key highlight spans — bold + slightly darker color inherited per card */
+    .card-points li .key {
+      font-weight: 700;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    .arrow {
+      width: 2px;
+      height: 36px;
+      margin: 0 auto;
+      background: #c0bdb4;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .arrow::after {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid #c0bdb4;
+    }
+
+    /* ── Teal ── */
+    .c-teal { background: #E1F5EE; border-color: #0F6E56; }
+    .c-teal .card-title  { color: #085041; }
+    .c-teal .card-tribe  { color: #0F6E56; }
+    .c-teal .card-points li { color: #085041; }
+    .c-teal .card-points li::before { background: #1D9E75; }
+    .c-teal .card-date   { background: #9FE1CB; border-color: #0F6E56; color: #085041; }
+    .c-teal .key         { color: #04342C; background: #9FE1CB; }
+
+    /* ── Amber ── */
+    .c-amber { background: #FAEEDA; border-color: #854F0B; }
+    .c-amber .card-title { color: #412402; }
+    .c-amber .card-tribe { color: #854F0B; }
+    .c-amber .card-points li { color: #633806; }
+    .c-amber .card-points li::before { background: #BA7517; }
+    .c-amber .card-date  { background: #FAC775; border-color: #854F0B; color: #412402; }
+    .c-amber .key        { color: #412402; background: #FAC775; }
+
+    /* ── Coral ── */
+    .c-coral { background: #FAECE7; border-color: #993C1D; }
+    .c-coral .card-title { color: #4A1B0C; }
+    .c-coral .card-tribe { color: #993C1D; }
+    .c-coral .card-points li { color: #712B13; }
+    .c-coral .card-points li::before { background: #D85A30; }
+    .c-coral .card-date  { background: #F0997B; border-color: #993C1D; color: #4A1B0C; }
+    .c-coral .key        { color: #4A1B0C; background: #F0997B; }
+
+    /* ── Red ── */
+    .c-red { background: #FCEBEB; border-color: #A32D2D; }
+    .c-red .card-title   { color: #501313; }
+    .c-red .card-tribe   { color: #A32D2D; }
+    .c-red .card-points li { color: #791F1F; }
+    .c-red .card-points li::before { background: #E24B4A; }
+    .c-red .card-date    { background: #F7C1C1; border-color: #A32D2D; color: #501313; }
+    .c-red .key          { color: #501313; background: #F7C1C1; }
+
+    /* ── Blue ── */
+    .c-blue { background: #E6F1FB; border-color: #185FA5; }
+    .c-blue .card-title  { color: #042C53; }
+    .c-blue .card-tribe  { color: #185FA5; }
+    .c-blue .card-points li { color: #0C447C; }
+    .c-blue .card-points li::before { background: #378ADD; }
+    .c-blue .card-date   { background: #B5D4F4; border-color: #185FA5; color: #042C53; }
+    .c-blue .key         { color: #042C53; background: #B5D4F4; }
+
+    /* ── Green ── */
+    .c-green { background: #EAF3DE; border-color: #3B6D11; }
+    .c-green .card-title { color: #173404; }
+    .c-green .card-tribe { color: #3B6D11; }
+    .c-green .card-points li { color: #27500A; }
+    .c-green .card-points li::before { background: #639922; }
+    .c-green .card-date  { background: #C0DD97; border-color: #3B6D11; color: #173404; }
+    .c-green .key        { color: #173404; background: #C0DD97; }
+
+    /* ── Purple ── */
+    .c-purple { background: #EEEDFE; border-color: #534AB7; }
+    .c-purple .card-title { color: #26215C; }
+    .c-purple .card-tribe { color: #534AB7; }
+    .c-purple .card-points li { color: #3C3489; }
+    .c-purple .card-points li::before { background: #7F77DD; }
+    .c-purple .card-date  { background: #CECBF6; border-color: #534AB7; color: #26215C; }
+    .c-purple .key        { color: #26215C; background: #CECBF6; }
+
+    /* Legend */
+    .legend {
+      max-width: 640px;
+      margin: 44px auto 0;
+      border: 0.5px solid #ddd;
+      border-radius: 12px;
+      padding: 20px 24px;
+      background: #fff;
+    }
+
+    .legend h2 {
+      font-size: 12px;
+      font-weight: 700;
+      color: #555;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px 24px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #444;
+    }
+
+    .legend-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #aaa;
+      margin-top: 32px;
+    }
+
+    /* Dark mode */
+    @media (prefers-color-scheme: dark) {
+      body { background: #1c1c1a; color: #e0ddd4; }
+      h1 { color: #e0ddd4; }
+      .subtitle { color: #888; }
+      .arrow { background: #444; }
+      .arrow::after { border-top-color: #444; }
+
+      .c-teal  { background: #054033; border-color: #5DCAA5; }
+      .c-teal .card-title  { color: #9FE1CB; }
+      .c-teal .card-tribe  { color: #5DCAA5; }
+      .c-teal .card-points li { color: #9FE1CB; }
+      .c-teal .card-points li::before { background: #5DCAA5; }
+      .c-teal .card-date   { background: #085041; border-color: #5DCAA5; color: #9FE1CB; }
+      .c-teal .key         { color: #9FE1CB; background: #085041; }
+
+      .c-amber { background: #4a2a04; border-color: #EF9F27; }
+      .c-amber .card-title { color: #FAC775; }
+      .c-amber .card-tribe { color: #EF9F27; }
+      .c-amber .card-points li { color: #FAC775; }
+      .c-amber .card-points li::before { background: #EF9F27; }
+      .c-amber .card-date  { background: #633806; border-color: #EF9F27; color: #FAC775; }
+      .c-amber .key        { color: #FAC775; background: #633806; }
+
+      .c-coral { background: #521a08; border-color: #F0997B; }
+      .c-coral .card-title { color: #F5C4B3; }
+      .c-coral .card-tribe { color: #F0997B; }
+      .c-coral .card-points li { color: #F5C4B3; }
+      .c-coral .card-points li::before { background: #F0997B; }
+      .c-coral .card-date  { background: #712B13; border-color: #F0997B; color: #F5C4B3; }
+      .c-coral .key        { color: #F5C4B3; background: #712B13; }
+
+      .c-red   { background: #4a1010; border-color: #F09595; }
+      .c-red .card-title   { color: #F7C1C1; }
+      .c-red .card-tribe   { color: #F09595; }
+      .c-red .card-points li { color: #F7C1C1; }
+      .c-red .card-points li::before { background: #F09595; }
+      .c-red .card-date    { background: #791F1F; border-color: #F09595; color: #F7C1C1; }
+      .c-red .key          { color: #F7C1C1; background: #791F1F; }
+
+      .c-blue  { background: #062040; border-color: #85B7EB; }
+      .c-blue .card-title  { color: #B5D4F4; }
+      .c-blue .card-tribe  { color: #85B7EB; }
+      .c-blue .card-points li { color: #B5D4F4; }
+      .c-blue .card-points li::before { background: #85B7EB; }
+      .c-blue .card-date   { background: #0C447C; border-color: #85B7EB; color: #B5D4F4; }
+      .c-blue .key         { color: #B5D4F4; background: #0C447C; }
+
+      .c-green { background: #163008; border-color: #97C459; }
+      .c-green .card-title { color: #C0DD97; }
+      .c-green .card-tribe { color: #97C459; }
+      .c-green .card-points li { color: #C0DD97; }
+      .c-green .card-points li::before { background: #97C459; }
+      .c-green .card-date  { background: #27500A; border-color: #97C459; color: #C0DD97; }
+      .c-green .key        { color: #C0DD97; background: #27500A; }
+
+      .c-purple { background: #1e1a50; border-color: #AFA9EC; }
+      .c-purple .card-title { color: #CECBF6; }
+      .c-purple .card-tribe { color: #AFA9EC; }
+      .c-purple .card-points li { color: #CECBF6; }
+      .c-purple .card-points li::before { background: #AFA9EC; }
+      .c-purple .card-date  { background: #3C3489; border-color: #AFA9EC; color: #CECBF6; }
+      .c-purple .key        { color: #CECBF6; background: #3C3489; }
+
+      .legend { background: #242420; border-color: #333; }
+      .legend h2 { color: #777; }
+      .legend-item { color: #aaa; }
+    }
+
+    @media (max-width: 480px) {
+      .legend-grid { grid-template-columns: 1fr; }
+      .card-header { flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Native American History</h1>
+  <p class="subtitle">A story flowchart — from ancient origins to modern rights</p>
+
+  <div class="flow">
+
+    <!-- 1 -->
+    <div class="card c-teal">
+      <div class="card-header">
+        <p class="card-title">Origins: ice age migration</p>
+        <span class="card-date">~30,000–15,000 BC</span>
+      </div>
+      <p class="card-tribe">Ancestors of all tribes</p>
+      <ul class="card-points">
+        <li>Humans first crossed the <span class="key">Bering Land Bridge</span> from Siberia into present-day Alaska during the last Ice Age, when sea levels were much lower.</li>
+        <li>These early migrants were <span class="key">hunter-gatherers following large game</span> — mammoths, mastodons, and giant bison — across a vast exposed land mass called Beringia.</li>
+        <li>Populations spread southward along the <span class="key">Pacific coast and through an inland ice-free corridor</span> east of the Rocky Mountains.</li>
+        <li>By around <span class="key">13,000 BC, people had reached the tip of South America</span> — one of the fastest human migrations ever recorded.</li>
+        <li>By <span class="key">1,000 BC, nearly every corner of the Americas</span> had been settled and explored.</li>
+      </ul>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- 2 -->
+    <div class="card c-teal">
+      <div class="card-header">
+        <p class="card-title">Ancient civilizations flourish</p>
+        <span class="card-date">~3,000 BC – 1400s AD</span>
+      </div>
+      <p class="card-tribe">Hohokam, Anasazi, Mississippians, Iroquois, Cherokee, Sioux, Apache, Navajo</p>
+      <ul class="card-points">
+        <li><span class="key">Hundreds of distinct nations emerged</span>, each with its own language, laws, and culture — more linguistic diversity than existed on the entire European continent.</li>
+        <li>The <span class="key">Mississippians built enormous mound cities</span> along major rivers; Cahokia near modern St. Louis rivaled the size of London around 1100 AD.</li>
+        <li>The <span class="key">Ancestral Puebloans (Anasazi) constructed cliff dwellings</span> and irrigation systems in the desert Southwest.</li>
+        <li>The <span class="key">Haudenosaunee (Iroquois) formed one of the world's earliest democratic confederacies</span>, uniting five nations — Mohawk, Onondaga, Cayuga, Oneida, and Seneca.</li>
+        <li>Tribes grew corn, squash, and beans; raised turkeys and llamas; hunted bison on the plains; and built <span class="key">trade networks spanning thousands of miles</span>.</li>
+        <li>Pre-contact Native population in North America is estimated between <span class="key">2 million and 18 million people</span>.</li>
+      </ul>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- 3 -->
+    <div class="card c-amber">
+      <div class="card-header">
+        <p class="card-title">European contact begins</p>
+        <span class="card-date">1492 – 1550s</span>
+      </div>
+      <p class="card-tribe">Taino, Arawak (first peoples Columbus encountered)</p>
+      <ul class="card-points">
+        <li><span class="key">Columbus landed in the Bahamas on October 12, 1492</span>, believing he had reached Asia — he called the people "Indios," meaning people of the Indies.</li>
+        <li>The <span class="key">Taíno population of ~250,000 on Hispaniola</span> was nearly wiped out within decades of first contact.</li>
+        <li>The <span class="key">Columbian Exchange</span> began: horses, cattle, pigs, and wheat flowed into the Americas; tomatoes, corn, potatoes, and chocolate went to Europe.</li>
+        <li><span class="key">Escaped Spanish horses transformed the Plains</span> — nations like the Comanche, Lakota, and Cheyenne became among the most skilled equestrian cultures in the world.</li>
+        <li>France established <span class="key">fur-trading partnerships across Canada</span>, working alongside tribes like the Huron, Algonquin, and Illinois.</li>
+        <li>England colonized the <span class="key">Atlantic seaboard</span>, soon clashing with the Powhatan Confederacy in Virginia and the Wampanoag in New England.</li>
+      </ul>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- 4 -->
+    <div class="card c-coral">
+      <div class="card-header">
+        <p class="card-title">Epidemic collapse</p>
+        <span class="card-date">1500s – 1800s</span>
+      </div>
+      <p class="card-tribe">Aztec, Inca, Pueblo, Huron, Powhatan — and dozens more devastated</p>
+      <ul class="card-points">
+        <li><span class="key">Smallpox, measles, typhus, cholera, and yellow fever</span> swept through Native communities that had no prior immunity.</li>
+        <li><span class="key">Disease traveled faster than colonizers themselves</span> — entire towns were wiped out before many peoples had even seen a European face-to-face.</li>
+        <li>The <span class="key">Aztec Empire fell to Hernán Cortés in 1521</span> with just 600 soldiers — smallpox did more damage than any army.</li>
+        <li>Some regions lost an estimated <span class="key">50–90% of their population within a century</span> — the most catastrophic demographic collapse in human history.</li>
+        <li>The <span class="key">Inca Empire collapsed in the 1530s</span> when Francisco Pizarro conquered it, again with disease leading the assault.</li>
+        <li>Spanish priest <span class="key">Bartolomé de las Casas documented the atrocities</span> and became one of history's earliest advocates for indigenous rights.</li>
+      </ul>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- 5 -->
+    <div class="card c-amber">
+      <div class="card-header">
+        <p class="card-title">American Revolution — choosing sides</p>
+        <span class="card-date">1775 – 1783</span>
+      </div>
+      <p class="card-tribe">Mohawk, Seneca, Cayuga, Onondaga, Oneida, Tuscarora, Lenape, Shawnee, Cherokee</p>
+      <ul class="card-points">
+        <li>For Native nations the Revolution was about <span class="key">land and survival — not liberty</span>. The question: which side was less likely to steal their territory?</li>
+        <li>Most tribes sided with the British, who had issued the <span class="key">Proclamation of 1763 forbidding colonial settlement</span> west of the Appalachians — a protection colonists had blatantly ignored.</li>
+        <li><span class="key">Mohawk leader Joseph Brant</span> visited London, met King George III, and led devastating raids on American frontier settlements in New York and Pennsylvania in 1778.</li>
+        <li>The <span class="key">Oneida and Tuscarora broke ranks and backed the Patriots</span> — splitting the centuries-old Iroquois Confederacy apart for the first time.</li>
+        <li>In 1779, Washington ordered the <span class="key">Sullivan-Clinton Campaign, burning 40 Iroquois towns</span> — earning him the Seneca name "Town Destroyer."</li>
+        <li>The <span class="key">1783 Treaty of Paris never mentioned Native nations</span> — Britain handed their lands to the US without any consultation. Native allies were completely abandoned.</li>
+      </ul>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- 6 -->
+    <div class="card c-purple">
+      <div class="card-header">
+        <p class="card-title">Early US policy — the "civilizing" program</p>
+        <span class="card-date">1790s – 1820s</span>
+      </div>
+      <p class="card-tribe">Cherokee, Creek, Choctaw, Chickasaw, Seminole — the "Five Civilized Tribes"</p>
+      <ul class="card-points">
+        <li>Washington and Henry Knox believed Native peoples were <span class="key">equals in humanity but saw their cultures as inferior</span> and in need of "improvement."</li>
+        <li>The government launched a formal <span class="key">"civilization" program</span> aimed at converting Native nations to Christianity, English education, and European-style farming.</li>
+        <li>The <span class="key">Civilization Fund Act of 1819</span> set aside federal money to fund missionary schools in Native communities across the country.</li>
+        <li>The <span class="key">Cherokee responded remarkably</span> — building their own schools, adopting a written constitution, and launching the Cherokee Phoenix newspaper in 1828.</li>
+        <li>Despite fully complying, the Cherokee were still targeted for removal — proving <span class="key">"civilization" was never the goal; land was</span>.</li>
+        <li>Treaties were routinely made and <span class="key">broken by states and settlers</span> who ignored federal agreements with Native nations.</li>
+      </ul>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- 7 -->
+    <div class="card c-coral">
+      <div class="card-header">
+        <p class="card-title">Indian Removal Act — Trail of Tears</p>
+        <span class="card-date">1830 – 1838</span>
+      </div>
+      <p class="card-tribe">Cherokee, Creek, Choctaw, Chickasaw, Seminole</p>
+      <ul class="card-points">
+        <li><span class="key">President Andrew Jackson signed the Indian Removal Act on May 28, 1830</span>, authorizing forced relocation of all Native tribes east of the Mississippi River.</li>
+        <li>Tens of thousands were marched to <span class="key">"Indian Territory" in present-day Oklahoma</span> — stripped of farms, homes, and ancestral burial grounds.</li>
+        <li>The <span class="key">Cherokee won their case in the US Supreme Court</span> but were force-marched anyway over 1,000 miles in brutal winter of 1838–1839 — Jackson simply ignored the ruling.</li>
+        <li><span class="key">~4,000 Cherokee died</span> from cold, hunger, and disease — they named the journey Nunna daul Tsuny: <span class="key">"the trail where they cried."</span></li>
+        <li>The <span class="key">Seminole refused to leave</span> and fought three separate wars, retreating deep into the Everglades and never fully surrendering.</li>
+        <li>Removal cleared <span class="key">25 million acres of prime farmland</span> in the Southeast for white settlers and cotton plantations worked by enslaved people.</li>
+      </ul>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- 8 -->
+    <div class="card c-coral">
+      <div class="card-header">
+        <p class="card-title">Indian Wars on the Great Plains</p>
+        <span class="card-date">1850s – 1890</span>
+      </div>
+      <p class="card-tribe">Lakota Sioux, Cheyenne, Comanche, Apache, Nez Perce, Arapaho, Crow</p>
+      <ul class="card-points">
+        <li>The <span class="key">1848 Gold Rush and Homestead Act of 1862</span> sent waves of settlers westward, triggering armed conflict across the Great Plains and Southwest.</li>
+        <li>The Lakota Sioux, led by <span class="key">Sitting Bull and Crazy Horse, won at the Battle of Little Bighorn</span> in June 1876 — killing Lt. Col. George Custer and 268 soldiers.</li>
+        <li><span class="key">Apache leader Geronimo</span> led a legendary guerrilla resistance across Arizona and New Mexico, evading thousands of US and Mexican troops before surrendering in 1886.</li>
+        <li>The <span class="key">Comanche — "Lords of the Plains"</span> — controlled a vast territory in Texas and Oklahoma for decades until the Red River War of 1874–75 broke their hold.</li>
+        <li><span class="key">Chief Joseph of the Nez Perce led a 1,170-mile retreat</span> in 1877, attempting to reach Canada before being captured just 40 miles from the border.</li>
+        <li>Each conflict ended the same way — tribes defeated and <span class="key">buffalo herds deliberately slaughtered</span> to eliminate their food supply and break their resistance.</li>
+      </ul>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- 9 -->
+    <div class="card c-red">
+      <div class="card-header">
+        <p class="card-title">Wounded Knee Massacre</p>
+        <span class="card-date">December 29, 1890</span>
+      </div>
+      <p class="card-tribe">Lakota Sioux — Chief Big Foot's band, Cheyenne River Reservation</p>
+      <ul class="card-points">
+        <li>US cavalry surrounded <span class="key">Chief Big Foot's band of ~350 Miniconjou Lakota</span> near Wounded Knee Creek in South Dakota, demanding they disarm.</li>
+        <li>Tensions were high — the <span class="key">Ghost Dance spiritual movement</span> had alarmed US authorities, who feared it would inspire a new uprising across the Plains.</li>
+        <li>When a deaf tribesman named <span class="key">Black Coyote refused to surrender his rifle</span>, a struggle broke out and soldiers opened fire with rifles and rapid-fire Hotchkiss cannons.</li>
+        <li><span class="key">Over 250 Lakota were killed</span> — men, women, children, and elderly — many while trying to flee. Some bodies were found miles from the site.</li>
+        <li><span class="key">Twenty US soldiers received the Medal of Honor</span> for the action — a deeply controversial decision formally protested by Native American groups to this day.</li>
+        <li>Wounded Knee is widely recognized as <span class="key">the end of armed Native resistance</span> and the closing of the American frontier — a traumatic wound in Lakota memory to this day.</li>
+      </ul>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- 10 -->
+    <div class="card c-blue">
+      <div class="card-header">
+        <p class="card-title">World War I service &amp; partial citizenship</p>
+        <span class="card-date">1917 – 1919</span>
+      </div>
+      <p class="card-tribe">Choctaw, Ojibwe, Cherokee, Oneida, Crow, Lakota — among many who served</p>
+      <ul class="card-points">
+        <li><span class="key">Nearly 10,000 Native Americans enlisted</span> in World War I — a remarkably high proportion, many volunteering before any legal obligation to do so.</li>
+        <li><span class="key">Choctaw soldiers served as the original "code talkers"</span>, transmitting vital battlefield communications in their Native language — a code the Germans never cracked.</li>
+        <li>Native soldiers served with distinction in the trenches of France, <span class="key">fighting under a flag that had not yet recognized them as citizens</span>.</li>
+        <li>In 1919, <span class="key">President Wilson granted citizenship to Native American veterans</span> — acknowledging their sacrifice but leaving non-veterans still stateless.</li>
+        <li>Despite citizenship, many were <span class="key">still turned away from polling stations</span> and faced systematic voter suppression across multiple states.</li>
+        <li>Native service highlighted a profound contradiction — <span class="key">fighting for democracy abroad while being denied its rights at home</span>.</li>
+      </ul>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- 11 -->
+    <div class="card c-green">
+      <div class="card-header">
+        <p class="card-title">Indian Citizenship Act</p>
+        <span class="card-date">June 2, 1924</span>
+      </div>
+      <p class="card-tribe">All Native American nations — 350+ tribes across the US</p>
+      <ul class="card-points">
+        <li><span class="key">President Calvin Coolidge signed the Indian Citizenship Act on June 2, 1924</span>, extending full US citizenship to all Native Americans born on American soil.</li>
+        <li>About <span class="key">two-thirds already held citizenship</span> through marriage, military service, or land allotments under the Dawes Act — this act covered the remaining third.</li>
+        <li>The act covered roughly <span class="key">125,000 people who had been legally stateless</span> in the country their ancestors had inhabited for thousands of years.</li>
+        <li><span class="key">Arizona and New Mexico withheld the Native vote until 1948</span>, and many counties used literacy tests and poll taxes to suppress it further.</li>
+        <li>The act preserved <span class="key">tribal sovereignty</span> — Native nations retained self-governance within their territories, creating a complex dual citizenship that persists today.</li>
+        <li>A stark irony: the world was fascinated by <span class="key">Tutankhamun's tomb discovered in 1922</span> — ancient civilizations abroad were celebrated while living indigenous peoples at home were still denied rights.</li>
+      </ul>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- 12 -->
+    <div class="card c-green">
+      <div class="card-header">
+        <p class="card-title">Today: rights, sovereignty &amp; ongoing struggles</p>
+        <span class="card-date">1960s – Present</span>
+      </div>
+      <p class="card-tribe">Navajo Nation, Cherokee Nation, Ojibwe, Lakota Sioux, Pueblo, and 570+ federally recognized tribes</p>
+      <ul class="card-points">
+        <li>The <span class="key">American Indian Movement (AIM), founded in 1968</span>, revived political activism — most dramatically occupying Wounded Knee in 1973 for 71 days to protest treaty violations.</li>
+        <li>The <span class="key">Indian Self-Determination Act of 1975</span> allowed tribes to directly administer federal programs — a major shift toward genuine self-governance.</li>
+        <li>Today <span class="key">over 570 federally recognized tribes</span> operate their own governments, courts, schools, and enterprises — including the highly successful tribal gaming industry.</li>
+        <li>The <span class="key">Navajo Nation spans 27,000 square miles</span> — larger than West Virginia — with its own president, legislature, and supreme court.</li>
+        <li><span class="key">Rep. Deb Haaland (Laguna Pueblo) became the first Native American cabinet secretary in 2021</span>, serving as US Secretary of the Interior.</li>
+        <li>Critical battles continue over <span class="key">land rights, water rights, sacred site protections</span>, missing and murdered Indigenous women, and repatriation of cultural artifacts worldwide.</li>
+        <li><span class="key">Over 574,000 Native Americans</span> identified as solely Native in the 2020 census — a people who survived centuries of erasure and are still here.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <h2>Legend</h2>
+    <div class="legend-grid">
+      <div class="legend-item"><div class="legend-dot" style="background:#1D9E75"></div>Origins &amp; cultural development</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#E24B4A"></div>Tragic turning point</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#BA7517"></div>Contact &amp; political events</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#639922"></div>Rights &amp; recognition</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#D85A30"></div>Conflict &amp; displacement</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#378ADD"></div>Military &amp; civic contributions</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#7F77DD"></div>US government policy</div>
+    </div>
+  </div>
+
+  <p class="footer">Generated from conversation with Claude &mdash; Anthropic</p>
+
+</body>
+</html>
