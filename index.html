@@ -200,6 +200,144 @@
     .c-purple .card-date  { background: #CECBF6; border-color: #534AB7; color: #26215C; }
     .c-purple .key        { color: #26215C; background: #CECBF6; }
 
+    /* ── Tribe Profiles Section ── */
+    .tribes-section {
+      max-width: 640px;
+      margin: 48px auto 0;
+    }
+
+    .tribes-heading {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .tribes-subheading {
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .tribe-card {
+      width: 100%;
+      background: #EEEDFE;
+      border: 0.5px solid #534AB7;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 0;
+      transition: opacity .15s, transform .15s;
+    }
+
+    .tribe-card:hover { opacity: 0.93; transform: translateY(-1px); }
+
+    .tribe-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .tribe-emoji {
+      font-size: 22px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .tribe-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #26215C;
+      flex: 1;
+    }
+
+    .tribe-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #26215C;
+      background: #CECBF6;
+      border: 1px solid #534AB7;
+      border-radius: 20px;
+      padding: 3px 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tribe-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .tribe-points li {
+      font-size: 13px;
+      line-height: 1.6;
+      padding-left: 16px;
+      position: relative;
+      color: #3C3489;
+    }
+
+    .tribe-points li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #7F77DD;
+    }
+
+    .tribe-points li .key {
+      font-weight: 700;
+      color: #26215C;
+      background: #CECBF6;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    .tribe-divider {
+      width: 2px;
+      height: 24px;
+      background: #AFA9EC;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .tribe-divider::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 7px solid #AFA9EC;
+    }
+
+    /* ── Contribution badge strip ── */
+    .contrib-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #CECBF6;
+    }
+
+    .contrib-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: #26215C;
+      background: #CECBF6;
+      border-radius: 20px;
+      padding: 3px 10px;
+    }
+
     /* Legend */
     .legend {
       max-width: 640px;
@@ -314,6 +452,20 @@
       .legend { background: #242420; border-color: #333; }
       .legend h2 { color: #777; }
       .legend-item { color: #aaa; }
+
+      .tribes-heading { color: #e0ddd4; }
+      .tribes-subheading { color: #888; }
+
+      .tribe-card { background: #1e1a50; border-color: #AFA9EC; }
+      .tribe-name { color: #CECBF6; }
+      .tribe-tag { color: #CECBF6; background: #3C3489; border-color: #AFA9EC; }
+      .tribe-points li { color: #CECBF6; }
+      .tribe-points li::before { background: #AFA9EC; }
+      .tribe-points li .key { color: #CECBF6; background: #3C3489; }
+      .tribe-divider { background: #534AB7; }
+      .tribe-divider::after { border-top-color: #534AB7; }
+      .contrib-strip { border-top-color: #3C3489; }
+      .contrib-badge { color: #CECBF6; background: #3C3489; }
     }
 
     @media (max-width: 480px) {
@@ -568,7 +720,133 @@
       <div class="legend-item"><div class="legend-dot" style="background:#D85A30"></div>Conflict &amp; displacement</div>
       <div class="legend-item"><div class="legend-dot" style="background:#378ADD"></div>Military &amp; civic contributions</div>
       <div class="legend-item"><div class="legend-dot" style="background:#7F77DD"></div>US government policy</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#534AB7"></div>Featured tribe profiles</div>
     </div>
+  </div>
+
+  <!-- Tribe Profiles -->
+  <div class="tribes-section">
+    <h2 class="tribes-heading">Featured Tribe Profiles</h2>
+    <p class="tribes-subheading">Five of the most influential Native American nations — their stories, culture, and contributions</p>
+
+    <!-- Cherokee -->
+    <div class="tribe-card">
+      <div class="tribe-card-header">
+        <span class="tribe-emoji">🦅</span>
+        <span class="tribe-name">Cherokee</span>
+        <span class="tribe-tag">Southeast US</span>
+      </div>
+      <ul class="tribe-points">
+        <li>One of the <span class="key">largest and most advanced tribes</span> in North America, originally from Georgia, Tennessee, and North Carolina.</li>
+        <li><span class="key">Sequoyah invented the Cherokee writing system in 1821</span> — a complete syllabary of 86 characters, making the Cherokee one of the only tribes to develop their own written language.</li>
+        <li>Adopted a full <span class="key">written constitution and launched the Cherokee Phoenix newspaper in 1828</span> — demonstrating remarkable political sophistication.</li>
+        <li>Suffered the devastating <span class="key">Trail of Tears (1838–1839)</span> — force-marched over 1,000 miles to Oklahoma by the US government; approximately 4,000 died along the way.</li>
+        <li>Today one of the <span class="key">largest tribes in the US with ~400,000 members</span>, operating their own government, hospitals, schools, and businesses in Oklahoma and North Carolina.</li>
+      </ul>
+      <div class="contrib-strip">
+        <span class="contrib-badge">First Native written language</span>
+        <span class="contrib-badge">Constitutional democracy</span>
+        <span class="contrib-badge">Cherokee Phoenix newspaper</span>
+        <span class="contrib-badge">Cultural preservation</span>
+      </div>
+    </div>
+
+    <div class="tribe-divider"></div>
+
+    <!-- Navajo -->
+    <div class="tribe-card">
+      <div class="tribe-card-header">
+        <span class="tribe-emoji">🏹</span>
+        <span class="tribe-name">Navajo (Diné)</span>
+        <span class="tribe-tag">Southwest US</span>
+      </div>
+      <ul class="tribe-points">
+        <li>The <span class="key">largest tribe by population in the US today</span> — approximately 400,000+ members — located across Arizona, New Mexico, and Utah.</li>
+        <li>Famous for <span class="key">extraordinary weaving, turquoise jewelry, and intricate sand paintings</span> — art traditions still practiced and celebrated worldwide today.</li>
+        <li>During World War II, <span class="key">Navajo Code Talkers transmitted military communications in their complex language</span> — a code so sophisticated it was never broken by Japanese forces, playing a crucial role in US victory.</li>
+        <li>Operate the <span class="key">Navajo Nation — the largest reservation in the US at 27,000 square miles</span>, larger than West Virginia, with its own president, legislature, and supreme court.</li>
+        <li>Survived the devastating <span class="key">Long Walk of 1864</span> — a forced relocation to New Mexico that killed hundreds — before being allowed to return to their homeland in 1868.</li>
+      </ul>
+      <div class="contrib-strip">
+        <span class="contrib-badge">WWII Code Talkers</span>
+        <span class="contrib-badge">Navajo weaving &amp; jewelry</span>
+        <span class="contrib-badge">Largest sovereign nation</span>
+        <span class="contrib-badge">Sand painting art</span>
+      </div>
+    </div>
+
+    <div class="tribe-divider"></div>
+
+    <!-- Sioux -->
+    <div class="tribe-card">
+      <div class="tribe-card-header">
+        <span class="tribe-emoji">🪶</span>
+        <span class="tribe-name">Sioux (Lakota / Dakota)</span>
+        <span class="tribe-tag">Great Plains</span>
+      </div>
+      <ul class="tribe-points">
+        <li>Powerful nations of the Great Plains — South Dakota, Nebraska, Minnesota — known for their <span class="key">extraordinary warrior culture, horsemanship, and buffalo hunting</span>.</li>
+        <li>Led by legendary leaders <span class="key">Sitting Bull and Crazy Horse</span>, who became symbols of Native resistance against US expansion.</li>
+        <li>Won the famous <span class="key">Battle of Little Bighorn (1876)</span> against Lt. Col. George Custer — one of the greatest Native American military victories in history.</li>
+        <li>Suffered the tragic <span class="key">Wounded Knee Massacre (1890)</span> — over 250 Lakota men, women, and children killed by US cavalry.</li>
+        <li>Staged the <span class="key">occupation of Wounded Knee in 1973</span> with AIM activists, reviving the national conversation about Native American rights and broken treaties.</li>
+      </ul>
+      <div class="contrib-strip">
+        <span class="contrib-badge">Battle of Little Bighorn</span>
+        <span class="contrib-badge">Plains horse culture</span>
+        <span class="contrib-badge">AIM activism (1973)</span>
+        <span class="contrib-badge">Sacred Black Hills</span>
+      </div>
+    </div>
+
+    <div class="tribe-divider"></div>
+
+    <!-- Iroquois -->
+    <div class="tribe-card">
+      <div class="tribe-card-header">
+        <span class="tribe-emoji">🌽</span>
+        <span class="tribe-name">Iroquois (Haudenosaunee)</span>
+        <span class="tribe-tag">Northeast US</span>
+      </div>
+      <ul class="tribe-points">
+        <li>Based in New York and the Great Lakes region, the Haudenosaunee confederacy united <span class="key">six nations: Mohawk, Onondaga, Cayuga, Oneida, Seneca, and Tuscarora</span>.</li>
+        <li>Operated one of the <span class="key">world's earliest democratic confederacies</span> — with a constitution called the Great Law of Peace that predates the US Constitution by centuries.</li>
+        <li>Their system of <span class="key">balanced governance, women's political power, and consensus decision-making directly influenced the framers</span> of the US Constitution — particularly Benjamin Franklin and James Madison.</li>
+        <li>Iroquois women held significant power — they <span class="key">owned the longhouses, controlled food supplies, and chose the chiefs</span> (sachems) who represented their clans.</li>
+        <li>Despite being split by the American Revolution, the <span class="key">Haudenosaunee Confederacy still exists today</span> and issues its own passports recognized by some nations.</li>
+      </ul>
+      <div class="contrib-strip">
+        <span class="contrib-badge">Inspired US democracy</span>
+        <span class="contrib-badge">Great Law of Peace</span>
+        <span class="contrib-badge">Women's political rights</span>
+        <span class="contrib-badge">Confederacy still active</span>
+      </div>
+    </div>
+
+    <div class="tribe-divider"></div>
+
+    <!-- Apache -->
+    <div class="tribe-card">
+      <div class="tribe-card-header">
+        <span class="tribe-emoji">🌵</span>
+        <span class="tribe-name">Apache</span>
+        <span class="tribe-tag">Southwest US</span>
+      </div>
+      <ul class="tribe-points">
+        <li>Fierce and <span class="key">highly skilled warriors of the Southwest</span> — Arizona, New Mexico, and Texas — renowned for their ability to survive and fight in extreme desert environments.</li>
+        <li>Led by the legendary <span class="key">Geronimo (Goyaałé)</span>, who evaded thousands of US and Mexican troops for years using guerrilla tactics across the Sonoran Desert.</li>
+        <li><span class="key">Geronimo finally surrendered in 1886</span> — making the Apache one of the last tribes to end armed resistance against the United States.</li>
+        <li>Known for their <span class="key">exceptional tracking, raiding, and survival skills</span> — Apache warriors could travel 70 miles per day on foot through harsh desert terrain.</li>
+        <li>Today the <span class="key">Apache Nation includes multiple distinct groups</span> — including the White Mountain Apache, Jicarilla Apache, and Mescalero Apache — with communities across the Southwest.</li>
+      </ul>
+      <div class="contrib-strip">
+        <span class="contrib-badge">Last armed resistance</span>
+        <span class="contrib-badge">Geronimo's legacy</span>
+        <span class="contrib-badge">Desert survival mastery</span>
+        <span class="contrib-badge">Guerrilla warfare tactics</span>
+      </div>
+    </div>
+
   </div>
 
   <p class="footer">Generated from conversation with Claude &mdash; Anthropic</p>
